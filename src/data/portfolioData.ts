@@ -57,13 +57,15 @@ export interface SocialLink {
   border: string;
 }
 
+const withBase = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
 export const PROFILE = {
   name: 'Laxman Kumar',
   shortName: 'Laxman',
   role: 'Full-Stack Developer & UI Engineer',
   location: 'India',
   email: 'laxmanvechalapu94@gmail.com',
-  avatar: '/assets/aistudio/an-anime-character-with-black-hair-and-red-eyes-free-vector_ef599ebf.jpg',
+  avatar: withBase('/assets/aistudio/an-anime-character-with-black-hair-and-red-eyes-free-vector_ef599ebf.jpg'),
   headline: 'Building expressive web products from backend APIs to crisp motion UI.',
   lead: 'I craft fast, responsive, and colorful digital experiences across the full stack — pairing clean architecture, dependable databases, and fluid interactive interfaces.',
   bioParagraphs: [
@@ -368,7 +370,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'fullstack',
     categoryLabel: 'Full-Stack',
     year: '2026',
-    image: '/src/assets/images/project_pulseboard_analytics_1797954612860.jpg',
+    image: withBase('/src/assets/images/project_pulseboard_analytics_1797954612860.jpg'),
     description:
       'Interactive analytics workspace tracking live metrics, revenue funnels, and multi-series comparisons with smooth dark/light theme support.',
     overview:
@@ -392,7 +394,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'frontend',
     categoryLabel: 'Frontend',
     year: '2025',
-    image: '/src/assets/images/project_veloce_commerce_1797954614169.jpg',
+    image: withBase('/src/assets/images/project_veloce_commerce_1797954614169.jpg'),
     description:
       'High-contrast sneaker and streetwear storefront featuring instant category filtering, fluid product zoom, and a tactile slide-over bag.',
     overview:
