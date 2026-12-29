@@ -1,0 +1,274 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    background-color: #f3f4f6;
+    color: #17181d;
+    overflow-x: hidden;
+    transition: background-color 350ms cubic-bezier(0.16, 1, 0.3, 1), color 350ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html.dark body {
+    background-color: #14151a;
+    color: #f3f4f6;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth yellow, orange, light pink, and blue atmospheric background (darker base for crisp text clarity) */
+.bg-dot-canvas {
+  background-color: #f6f2ed;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(250, 204, 21, 0.22), transparent 42%),
+    radial-gradient(circle at 86% 16%, rgba(56, 189, 248, 0.2), transparent 44%),
+    radial-gradient(circle at 22% 82%, rgba(249, 168, 212, 0.22), transparent 44%),
+    radial-gradient(circle at 84% 78%, rgba(251, 146, 60, 0.18), transparent 42%);
+}
+
+html.dark .bg-dot-canvas {
+  background-color: #08080c;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(250, 204, 21, 0.12), transparent 40%),
+    radial-gradient(circle at 86% 16%, rgba(56, 189, 248, 0.13), transparent 42%),
+    radial-gradient(circle at 22% 82%, rgba(249, 168, 212, 0.12), transparent 42%),
+    radial-gradient(circle at 84% 78%, rgba(251, 146, 60, 0.13), transparent 40%);
+}
+
+/* Balanced headlines */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Animated color gradient text */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient-text {
+  background-size: 220% 220%;
+  animation: gradientShift 7s ease-in-out infinite;
+}
+
+/* Ambient drifting gradient orbs */
+@keyframes orbDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(38px, -28px, 0) scale(1.08);
+  }
+}
+
+@keyframes orbDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-34px, 32px, 0) scale(1.06);
+  }
+}
+
+.animate-orb-a {
+  animation: orbDriftA 18s ease-in-out infinite;
+}
+
+.animate-orb-b {
+  animation: orbDriftB 22s ease-in-out infinite;
+}
+
+/* Smooth avatar aura spin */
+@keyframes spinSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 14s linear infinite;
+}
+
+/* Marquee divider */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Skill card transparent glow effect */
+.skill-glass {
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark .skill-glass {
+  background: rgba(24, 18, 22, 0.42);
+}
+
+.skill-glass:hover,
+.skill-glass:focus-visible {
+  transform: translate3d(0, -8px, 0);
+  border-color: var(--skill-color);
+  box-shadow:
+    0 18px 34px -14px var(--skill-glow),
+    0 0 0 1px var(--skill-border),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.skill-glass[data-expanded="true"] {
+  border-color: var(--skill-color);
+  box-shadow:
+    0 20px 38px -12px var(--skill-glow),
+    0 0 0 1px var(--skill-border);
+}
+
+/* Nav link smooth hover lift & glowing shadow */
+.nav-glow-link {
+  position: relative;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    text-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-glow-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #ef233c, #ff7b00, #06b6d4);
+  transform: scaleX(0);
+  transform-origin: center;
+  opacity: 0;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+  box-shadow: 0 0 12px rgba(255, 107, 26, 0.65);
+}
+
+.nav-glow-link:hover,
+.nav-glow-link:focus-visible,
+.nav-glow-link[data-active="true"] {
+  transform: translate3d(0, -3px, 0);
+}
+
+.nav-glow-link:hover::after,
+.nav-glow-link:focus-visible::after,
+.nav-glow-link[data-active="true"]::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.nav-glow-link:hover {
+  text-shadow: 0 0 16px rgba(255, 107, 26, 0.48), 0 6px 18px rgba(239, 35, 60, 0.32);
+}
+
+/* Social icon transparent rounded glow */
+.social-glow-btn {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.social-glow-btn:hover,
+.social-glow-btn:focus-visible {
+  transform: translate3d(0, -5px, 0) scale(1.06);
+  border-color: var(--social-color);
+  color: var(--social-color);
+  box-shadow:
+    0 12px 26px -6px var(--social-glow),
+    0 0 0 1px var(--social-border);
+}
+
+/* Project card lift & multi-hue glow */
+.project-card {
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card:hover {
+  transform: translate3d(0, -8px, 0);
+  border-color: var(--proj-accent);
+  box-shadow: 0 24px 48px -18px var(--proj-glow), 0 0 0 1px var(--proj-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gradient-text,
+  .animate-orb-a,
+  .animate-orb-b,
+  .animate-spin-slow,
+  .animate-marquee {
+    animation: none !important;
+  }
+
+  .skill-glass:hover,
+  .nav-glow-link:hover,
+  .social-glow-btn:hover,
+  .project-card:hover {
+    transform: none !important;
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 128, 134, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(239, 35, 60, 0.65);
+}
